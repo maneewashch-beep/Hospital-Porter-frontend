@@ -1,0 +1,21 @@
+<template>
+  <div class="layout-container">
+    
+    <Navbar />
+
+    <main class="main-content">
+      <div class="content-placeholder">
+        <h3>ยินดีต้อนรับสู่ระบบเวรเปล</h3>
+      </div>
+    </main>
+
+  </div>
+</template>
+
+<script setup>
+
+</script>
+
+<style>
+@import '~/assets/css/style.css';
+</style>

@@ -1,0 +1,217 @@
+/* =========================================================
+   Pastel Blue Theme (ธีมฟ้าพาสเทลสดใส โทนอ่อนละมุน)
+========================================================= */
+:root {
+  --pastel-primary: #81D4FA;    /* สีหลัก (ฟ้าพาสเทลสว่าง สดใส) */
+  --pastel-secondary: #4FC3F7;  /* สีหลักเข้มขึ้นเล็กน้อย (สำหรับ Hover หรือปุ่ม) */
+  --pastel-light: #B3E5FC;      /* สีฟ้าตอนที่กดเลือกเมนู (เข้มขึ้นมานิดนึงให้เห็นชัด) */
+  --bg-app: #D4F1F9;            /* สีพื้นหลังของทั้งหน้าเว็บ (ฟ้าพาสเทลอ่อน) */
+  --bg-panel: #EBF8FF;          /* สีพื้นหลังของกล่อง, เมนู, Header (ฟ้าอ่อนมากๆ แทนสีขาว) */
+  --text-main: #2C3E50;         /* สีตัวอักษรหลัก (กรมท่าเข้ม) */
+  --text-muted: #648299;        /* สีตัวอักษรรอง */
+  --text-brand: #01579B;        /* สีตัวอักษรบนพื้นที่ต้องการความโดดเด่น */
+  --white: #FFFFFF;             /* เก็บไว้ใช้กับสีตัวอักษรในปุ่มเท่านั้น */
+  --shadow-sm: 0 2px 10px rgba(129, 212, 250, 0.2);
+  --shadow-md: 0 5px 20px rgba(79, 195, 247, 0.25);
+}
+
+body {
+  margin: 0;
+  font-family: 'Sarabun', 'Prompt', sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ================= HEADER (แถบด้านบน) ================= */
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 260px;
+  right: 0;
+  height: 65px;
+  background-color: var(--bg-panel); /* เปลี่ยนจากสีขาวเป็นฟ้าพาสเทลอ่อน */
+  box-shadow: var(--shadow-sm); 
+  display: flex;
+  align-items: center;
+  padding: 0 25px;
+  z-index: 100;
+  transition: left 0.3s ease;
+  border-bottom: 1px solid rgba(129, 212, 250, 0.3);
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--pastel-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.mobile-toggle:hover {
+  background-color: var(--pastel-light);
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #cfe7f2 0%, #4FC3F7 100%);
+  color: var(--text-brand);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, #4FC3F7 0%, #29B6F6 100%);
+  color: var(--white);
+}
+
+/* ================= LEFT SIDEBAR (เมนูด้านซ้าย) ================= */
+.left-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background-color: var(--bg-panel); /* เปลี่ยนจากสีขาวเป็นฟ้าพาสเทลอ่อน */
+  box-shadow: var(--shadow-md);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-brand {
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #B3E5FC 0%, #81D4FA 100%);
+  color: var(--text-brand);
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.sidebar-brand h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-brand p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+.nav-item {
+  padding: 15px 30px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 15px;
+  border-left: 4px solid transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  color: var(--text-brand);
+  background-color: #DDF1FA; /* สีฟ้าอ่อนเวลาชี้เมาส์ */
+}
+
+.nav-item.active {
+  background-color: var(--pastel-light);
+  color: var(--text-brand);
+  border-left-color: var(--text-brand);
+  font-weight: 600;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+  flex: 1;
+  padding: 95px 30px 30px 30px;
+  margin-left: 260px;
+  transition: margin-left 0.3s ease;
+}
+
+.content-placeholder {
+  background: var(--bg-panel); /* เปลี่ยนกล่องข้อความจากสีขาวเป็นฟ้าพาสเทลอ่อน */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(129, 212, 250, 0.15); /* ปรับสีเงาให้เข้ากับธีมฟ้า */
+  min-height: calc(100vh - 125px);
+}
+
+.content-placeholder h3 {
+  color: var(--text-brand);
+  margin-top: 0;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* ================= RESPONSIVE (หน้าจอมือถือและแท็บเล็ต) ================= */
+@media (max-width: 768px) {
+  .top-header {
+    left: 0;
+    padding: 0 15px;
+  }
+  
+  .mobile-toggle {
+    display: flex;
+    align-items: center;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding: 85px 15px 20px 15px;
+  }
+
+  .left-sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .left-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 87, 155, 0.15); /* พื้นหลังตอนเปิดเมนูมือถือ ปรับให้ดูละมุนขึ้น */
+    z-index: 150; 
+    backdrop-filter: blur(2px); 
+  }
+}
