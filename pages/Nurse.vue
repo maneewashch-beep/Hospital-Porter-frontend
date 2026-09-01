@@ -1,7 +1,14 @@
 <template>
-  <div>
+  <div class="layout-container">
+    
     <Navbar />
-    <h1> Hello Nurse </h1>
+
+    <main class="main-content">
+      <div class="content-placeholder">
+        <h3>ยินดีต้อนรับสู่ระบบเวรเปล : พยาบาล</h3>
+      </div>
+    </main>
+
   </div>
 </template>
 

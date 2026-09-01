@@ -11,7 +11,7 @@
       
       <ClientOnly>
         <template v-if="isLoggedIn">
-          <button class="btn-icon">🔔 แจ้งเตือน</button>
+          <button class="btn-icon"> แจ้งเตือน</button>
           <button class="btn-login" style="margin-left: 15px;" @click="handleLogout">
             ออกจากระบบ
           </button>
@@ -102,18 +102,72 @@ onMounted(() => {
   userStore.loadUser()
 })
 
-const menuItems = ref([
-  { name: 'ข้อมูลส่วนตัว (Profile)', path: '/profile', roles: ['nurse', 'employee', 'manager', 'supervisor', 'admin'] },
-  { name: 'สร้าง/แจ้งงานใหม่', path: '/works/create', roles: ['nurse', 'manager'] },
-  { name: 'รายการงานประจำวัน', path: '/works', roles: ['nurse', 'employee', 'manager'] },
-  { name: 'คิวงานที่ได้รับมอบหมาย', path: '/employee/assign', roles: ['employee'] },
-  { name: 'จัดการข้อมูลพนักงาน / จ่ายงาน', path: '/manager/employees', roles: ['manager'] },
-  { name: 'ประวัติการแจ้งงาน (แผนก)', path: '/history/ward', roles: ['nurse', 'supervisor'] },
-  { name: 'ประวัติการรับงาน (พนักงาน)', path: '/history/employee', roles: ['employee', 'manager', 'supervisor'] },
-  { name: 'ประวัติการแจ้งงาน (ผู้จัดการ)', path: '/history/manager', roles: ['manager', 'supervisor'] },
-  { name: 'ภาพรวมประวัติทั้งหมด', path: '/supervisor/dashboard', roles: ['supervisor'] },
-  { name: 'จัดการผู้ใช้งานระบบ', path: '/admin/users', roles: ['admin'] }
-])
+// เปลี่ยนจาก ref เป็น computed เพื่อให้รองรับการเปลี่ยน Path อัตโนมัติตาม Role
+const menuItems = computed(() => {
+  
+  // สร้างฟังก์ชันคำนวณ Path สำหรับ "รายการงานประจำวัน"
+  const getDailyWorkPath = () => {
+    const role = currentRole.value;
+    if (role === 'nurse') return '/Nurse';
+    if (role === 'employee') return '/Employee'; // แก้จาก Enployee เป็น Employee ให้ถูกต้อง
+    if (role === 'manager') return '/Manager';
+    if (role === 'admin') return '/Admin';
+    return '/'; // ค่าเริ่มต้น
+  };
+
+  return [
+    { 
+      name: 'ข้อมูลส่วนตัว (Profile)', 
+      path: '/Profile', 
+      roles: ['nurse', 'employee', 'manager', 'supervisor', 'admin'] 
+    },
+    { 
+      name: 'สร้าง/แจ้งงานใหม่', 
+      path: '/CreateWork', 
+      roles: ['nurse', 'manager', 'admin'] 
+    },
+    { 
+      name: 'รายการงานประจำวัน', 
+      path: '/DailyWorks', 
+      roles: ['nurse', 'employee', 'manager', 'admin'] 
+    },
+    { 
+      name: 'คิวงานที่ได้รับมอบหมาย', 
+      path: '/AssignEmployee', 
+      roles: ['employee', 'admin'] 
+    },
+    { 
+      name: 'จัดการข้อมูลพนักงาน / จ่ายงาน', 
+      path: '/ManagerEmployees', // *สมมติ Path นี้ให้ เนื่องจากคุณไม่ได้ระบุในลิสต์
+      roles: ['manager', 'admin'] 
+    },
+    { 
+      name: 'ประวัติการแจ้งงาน (แผนก)', 
+      path: '/History', 
+      roles: ['nurse', 'supervisor', 'admin'] 
+    },
+    { 
+      name: 'ประวัติการรับงาน (พนักงาน)', 
+      path: '/HistoryEmployee', 
+      roles: ['employee', 'manager', 'supervisor', 'admin'] 
+    },
+    { 
+      name: 'ประวัติการแจ้งงาน (ผู้จัดการ)', 
+      path: '/History', 
+      roles: ['manager', 'supervisor', 'admin'] 
+    },
+    { 
+      name: 'ภาพรวมประวัติทั้งหมด', 
+      path: '/Supervisor', 
+      roles: ['supervisor', 'admin'] 
+    },
+    { 
+      name: 'จัดการผู้ใช้งานระบบ', 
+      path: '/AdminUser', 
+      roles: ['admin'] 
+    }
+  ]
+})
 
 const promptLogin = () => {
   alert('กรุณาเข้าสู่ระบบเพื่อใช้งานเมนูนี้ครับ')
@@ -126,6 +180,7 @@ const handleLogout = async () => {
 </script>
 
 <style scoped>
+@import '~/assets/css/style.css';
 /* 🌟 CSS เพิ่มเติมสำหรับ Logo และป้ายชื่อ */
 .brand-logo {
   width: 75px;
@@ -196,6 +251,4 @@ const handleLogout = async () => {
 .nav-item.disabled-menu:hover {
   background-color: transparent;
 }
-
-@import '~/assets/css/style.css';
 </style>

@@ -14,17 +14,18 @@ export const useService = () => {
                 password: p
             })
                 user.SetUser(res.data.data.token)
-                alert(res.data.message)
+                // alert(res.data.message)
 
-                if(user.role === 'nurse') router.push('/Nurse')
-                else if(user.role === 'employee') router.push('/Employee')
-                else if(user.role === 'manager') router.push('/Manager')
-                else if(user.role === 'supervisor') router.push('/Supervisor')
-                else if(user.role === 'admin') router.push('/Admin')
-
+                // if(user.role === 'nurse') router.push('/Nurse')
+                // else if(user.role === 'employee') router.push('/Employee')
+                // else if(user.role === 'manager') router.push('/Manager')
+                // else if(user.role === 'supervisor') router.push('/Supervisor')
+                // else if(user.role === 'admin') router.push('/Admin')
+                return res.data
         } catch (error) {
-            alert(error.response?.data?.message || 'login fail')
+            // alert(error.response?.data?.message || 'login fail')
             console.log(error);
+            throw error;
         }
     }
 
@@ -36,6 +37,7 @@ export const useService = () => {
             router.push('/Login')
         } catch (error) {
             console.log(error);
+            throw error;
         }
     }
 
