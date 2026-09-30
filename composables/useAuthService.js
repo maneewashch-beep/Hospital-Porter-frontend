@@ -9,7 +9,7 @@ export const useService = () => {
     const login = async (u,p) => {
         // user.loadUser();
         try {
-            const res = await axios.post('http://localhost:5000/api/login', {
+            const res = await axios.post('http://192.168.9.27:5000/api/login', {
                 username: u,
                 password: p
             })
@@ -32,7 +32,7 @@ export const useService = () => {
     const logout = async () => {
         user.loadUser()
         try {
-            await axios.post('http://localhost:5000/api/logout')
+            await axios.post('http://192.168.9.27:5000/api/logout')
             user.logout()
             router.push('/Login')
         } catch (error) {

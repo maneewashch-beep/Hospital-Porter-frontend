@@ -175,11 +175,13 @@ import { useUserStore } from '~/composables/UserStore'
 import { useNurseService } from '~/composables/useNurseService'
 import { useManagerService } from '~/composables/useManagerService'
 import { useEmployeeService } from '~/composables/useEmployeeService'
+import { useSuperVisorService } from '~/composables/useSuperVisorService' // 🌟 1. นำเข้า Service ใหม่
 
 const userStore = useUserStore()
 const nurseService = useNurseService()
 const managerService = useManagerService()
 const employeeService = useEmployeeService()
+const supervisorService = useSuperVisorService() // 🌟 2. ประกาศเรียกใช้งาน
 
 const isLoading = ref(true)
 const allWorks = ref([])
@@ -193,21 +195,39 @@ const filterStatus = ref('all')
 
 const currentRole = computed(() => userStore.role ? userStore.role.toLowerCase() : '')
 
+// ==========================================
 // 1. ดึงข้อมูล
+// ==========================================
 const loadHistoryData = async () => {
   isLoading.value = true
   try {
-    let res;
+    let rawData = [] // สร้างตัวแปรมารองรับข้อมูล
+
     if (currentRole.value === 'nurse') {
-      res = await nurseService.getWorks()
-    } else if (['manager', 'supervisor', 'admin'].includes(currentRole.value)) {
-      res = await managerService.getWorks()
-    } else if (currentRole.value === 'employee') {
-      res = await employeeService.getEmployeeWorks()
+      const res = await nurseService.getWorks()
+      rawData = res.data || []
+    } 
+    else if (currentRole.value === 'manager') {
+      const res = await managerService.getWorks()
+      rawData = res.data || []
+    } 
+    else if (['supervisor', 'admin'].includes(currentRole.value)) {
+      // 🌟 3. กรณี Supervisor หรือ Admin ให้ยิง API 2 เส้นพร้อมกัน (เพื่อความรวดเร็ว)
+      const [wardRes, managerRes] = await Promise.all([
+        supervisorService.getNurseTotalHistory(),
+        supervisorService.getManagerTotalHistory(),
+      ])
+      const wardData = (wardRes.data || []).map(w => ({ ...w, creator_role: 'nurse' }))
+      const managerData = (managerRes.data || []).map(w => ({ ...w, creator_role: 'manager' }))
+      // 🌟 นำ Array ของทั้งสองแผนกมาต่อกัน (Merge Array)
+      rawData = [...wardData, ...managerData]
+    } 
+    else if (currentRole.value === 'employee') {
+      const res = await employeeService.getEmployeeWorks()
+      rawData = res.data || []
     }
     
-    const rawData = res.data || []
-    // 🌟 กรองเอาเฉพาะ เสร็จสิ้น และ ยกเลิก เท่านั้น
+    // กรองเอาเฉพาะ เสร็จสิ้น และ ยกเลิก เท่านั้น
     allWorks.value = rawData.filter(w => w.status === 'completed' || w.status === 'cancelled')
 
   } catch (error) {
@@ -217,7 +237,9 @@ const loadHistoryData = async () => {
   }
 }
 
+// ==========================================
 // 2. กรองข้อมูล (เดือน/วัน/สถานะ)
+// ==========================================
 const worksInSelectedMonth = computed(() => {
   if (!searchMonth.value) return allWorks.value
   return allWorks.value.filter(work => work.created_at && work.created_at.startsWith(searchMonth.value))
@@ -230,11 +252,16 @@ const filteredTableData = computed(() => {
   return result
 })
 
+// ==========================================
 // 3. แยกข้อมูลสำหรับ Manager / Supervisor / Admin
+// ==========================================
+// 🌟 โค้ดส่วนนี้จะทำงานได้สมบูรณ์แบบ เพราะ rawData มีงานของทั้ง 2 Role ปนกันอยู่แล้ว
 const nurseWorks = computed(() => filteredTableData.value.filter(w => w.creator_role === 'nurse'))
 const managerWorks = computed(() => filteredTableData.value.filter(w => w.creator_role === 'manager'))
 
+// ==========================================
 // 4. จัดเตรียม Sections ของตารางตามสิทธิ์
+// ==========================================
 const tableSections = computed(() => {
   if (['manager', 'supervisor', 'admin'].includes(currentRole.value)) {
     return [
@@ -249,7 +276,9 @@ const tableSections = computed(() => {
   }
 })
 
+// ==========================================
 // 5. คำนวณเปอร์เซ็นต์สำหรับกราฟ (Supervisor & Admin)
+// ==========================================
 const nursePct = computed(() => {
   const total = filteredTableData.value.length
   return total === 0 ? 0 : Math.round((nurseWorks.value.length / total) * 100)
@@ -259,7 +288,9 @@ const managerPct = computed(() => {
   return total === 0 ? 0 : Math.round((managerWorks.value.length / total) * 100)
 })
 
+// ==========================================
 // 6. สรุปยอด Dashboard
+// ==========================================
 const monthlyTotal = computed(() => worksInSelectedMonth.value.length)
 const dailyTotal = computed(() => {
   const targetDate = searchDate.value || today.toISOString().split('T')[0]

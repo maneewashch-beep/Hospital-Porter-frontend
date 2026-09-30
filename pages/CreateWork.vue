@@ -121,12 +121,14 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '~/composables/UserStore'
 import { useNurseService } from '~/composables/useNurseService'
-import { useManagerService } from '~/composables/useManagerService' // 🌟 1. Import Service ของ Manager เข้ามา
+import { useManagerService } from '~/composables/useManagerService' 
+import { useAdminService } from '~/composables/useAdminService'
 
 const router = useRouter()
 const userStore = useUserStore()
 const nurseService = useNurseService() 
 const managerService = useManagerService() // 🌟 2. ประกาศตัวแปร
+const adminService = useAdminService()
 
 const isLoading = ref(false)
 
@@ -152,20 +154,22 @@ const handleSubmit = async () => {
 
     const role = userStore.role ? userStore.role.toLowerCase() : ''
     
-    if (role === 'manager' || role === 'admin') {
-      await managerService.createWorks(payload) 
+    if (role === 'manager') {
+      await managerService.createWorks(payload)
+    } else if (role === 'admin'){
+      await adminService.createWork(payload)
     } else {
       await nurseService.createWorks(payload)
     }
-    
+
     alert('สร้างรายการแจ้งงานสำเร็จ!')
     
     if (role === 'manager') {
-      router.push('/Manager')
+      router.push('/DailyWorks')
     } else if (role === 'admin') {
-      router.push('/Admin')
+      router.push('/DailyWorks')
     } else {
-      router.push('/Nurse')
+      router.push('/DailyWorks')
     }
     
   } catch (error) {

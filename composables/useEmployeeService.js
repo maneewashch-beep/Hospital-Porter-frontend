@@ -7,7 +7,7 @@ export const useEmployeeService = () => {
     const getEmployeeProfile = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/employee/profile', {
+            const res = await axios('http://192.168.9.27:5000/api/employee/profile', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -20,7 +20,7 @@ export const useEmployeeService = () => {
     const createEmployeeProfile = async (ProfileData) => {
         user.loadUser()
         try {
-            const res = await axios.post('http://localhost:5000/api/employee/profile', ProfileData, {
+            const res = await axios.post('http://192.168.9.27:5000/api/employee/profile', ProfileData, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -34,7 +34,7 @@ export const useEmployeeService = () => {
     const updateEmployeeProfile = async (ProfileData) => {
         user.loadUser()
         try {
-            const res = await axios.put('http://localhost:5000/api/employee/profile', ProfileData, {
+            const res = await axios.put('http://192.168.9.27:5000/api/employee/profile', ProfileData, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -49,7 +49,7 @@ export const useEmployeeService = () => {
     const getEmployeeHistory = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/employee/employee/history', {
+            const res = await axios('http://192.168.9.27:5000/api/employee/employee/history', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -63,7 +63,7 @@ export const useEmployeeService = () => {
     const getEmployeeAssign = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/employee/employee/assign', {
+            const res = await axios('http://192.168.9.27:5000/api/employee/employee/assign', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -78,7 +78,7 @@ export const useEmployeeService = () => {
     const getEmployeeWorks = async (date = '') => {
         user.loadUser()
         try {
-            const url = date ? `http://localhost:5000/api/employee/works?date=${date}`: 'http://localhost:5000/api/employee/works'
+            const url = date ? `http://192.168.9.27:5000/api/employee/works?date=${date}`: 'http://192.168.9.27:5000/api/employee/works'
             const res = await axios(url, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
@@ -93,7 +93,7 @@ export const useEmployeeService = () => {
     const updateEmployeeWorkStatus = async (workID, newStatus) => {
         user.loadUser()
         try {
-            const res = await axios.put(`http://localhost:5000/api/employee/works/assign/${workID}/status`, { status: newStatus }, {
+            const res = await axios.put(`http://192.168.9.27:5000/api/employee/works/assign/${workID}/status`, { status: newStatus }, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -108,7 +108,7 @@ export const useEmployeeService = () => {
     const getEmployeeStatus = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/employee/status', {
+            const res = await axios('http://192.168.9.27:5000/api/employee/status', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -122,7 +122,7 @@ export const useEmployeeService = () => {
     const getEmployeeNotifications = async (status = '') => {
         user.loadUser()
         try {
-            const url = status ? `http://localhost:5000/api/employee/notify?status=${status}` : 'http://localhost:5000/api/employee/notify'
+            const url = status ? `http://192.168.9.27:5000/api/employee/notify?status=${status}` : 'http://192.168.9.27:5000/api/employee/notify'
             const res = await axios(url, { 
                 headers: {
                     Authorization: `Bearer ${user.token}`
@@ -137,7 +137,7 @@ export const useEmployeeService = () => {
     const updaterEmployeePassword = async (newEmployeePassword) => {
         user.loadUser()
         try {
-            const res = await axios.put('http://localhost:5000/api/employee/password/employee', {newPass: newEmployeePassword} ,{
+            const res = await axios.put('http://192.168.9.27:5000/api/employee/password/employee', {newPass: newEmployeePassword} ,{
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }

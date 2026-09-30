@@ -225,10 +225,12 @@ import { ref, computed, onMounted } from 'vue'
 import { useUserStore } from '~/composables/UserStore'
 import { useManagerService } from '~/composables/useManagerService'
 import { useEmployeeService } from '~/composables/useEmployeeService'
+import { useSuperVisorService } from '~/composables/useSuperVisorService'
 
 const userStore = useUserStore()
 const managerService = useManagerService()
 const employeeService = useEmployeeService()
+const supervisorService = useSuperVisorService()
 
 const isLoading = ref(true)
 const employeesList = ref([]) 
@@ -266,22 +268,35 @@ const loadData = async () => {
         user_id: userStore.user_id || 'me',
         first_name: userStore.username || 'ฉัน',
         last_name: '(ข้อมูลส่วนตัว)',
-        works: allWorks.value, // 🌟 แนบประวัติงานทั้งหมดเข้าไปด้วย
-        total: completedCount + cancelledCount, // 🌟 แนบยอดรวม
+        works: allWorks.value, 
+        total: completedCount + cancelledCount, 
         completed: completedCount,
         cancelled: cancelledCount
       }]
       
-      // ถ้าเป็น Employee ให้ข้ามไปหน้า Detail อัตโนมัติเลย ไม่ต้องโชว์ Grid
       viewEmployeeDetails(employeesList.value[0])
       
-    } else {
+    } else if (currentRole.value === 'manager') {
+      // 👨‍💼 สำหรับ Manager: ดึงจาก API ของ Manager
       const [empRes, worksRes] = await Promise.all([
         managerService.getEmployee(),
         managerService.getWorks()
       ])
       
       employeesList.value = empRes.data || []
+      const rawWorks = worksRes.data || []
+      allWorks.value = rawWorks.filter(w => (w.status === 'completed' || w.status === 'cancelled') && w.employee_id)
+      
+    } else if (['supervisor', 'admin'].includes(currentRole.value)) {
+      // 👑 สำหรับ Supervisor/Admin: ดึงรายชื่อพนักงานจาก API ของ Supervisor โดยตรง
+      // (ต้องแน่ใจว่าคุณสร้างฟังก์ชัน getEmployee ไว้ใน useSuperVisorService แล้วตามที่คุยกันก่อนหน้านี้)
+      const [empRes, worksRes] = await Promise.all([
+        supervisorService.getEmployee(),
+        supervisorService.getEmployeeTotalHistory()
+      ])
+      
+      // ได้รายชื่อพนักงานครบทุกคนแน่นอน 100% แม้คนนั้นจะยังไม่เคยรับงานเลยก็ตาม
+      employeesList.value = empRes.data || [] 
       const rawWorks = worksRes.data || []
       allWorks.value = rawWorks.filter(w => (w.status === 'completed' || w.status === 'cancelled') && w.employee_id)
     }
@@ -291,7 +306,6 @@ const loadData = async () => {
     isLoading.value = false
   }
 }
-
 // ==========================================
 // 2. ข้อมูลภาพรวมหน้ารวม
 // ==========================================

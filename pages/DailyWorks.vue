@@ -223,12 +223,14 @@ import { useUserStore } from '~/composables/UserStore'
 import { useNurseService } from '~/composables/useNurseService'
 import { useManagerService } from '~/composables/useManagerService'
 import { useEmployeeService } from '~/composables/useEmployeeService'
+import { useAdminService } from '~/composables/useAdminService'
 
 // เรียกใช้งาน Service ของทุก Role
 const userStore = useUserStore()
 const nurseService = useNurseService()
 const managerService = useManagerService()
 const employeeService = useEmployeeService()
+const adminService = useAdminService()
 
 // ดึง Role ปัจจุบันมาใช้
 const currentRole = computed(() => {
@@ -274,6 +276,9 @@ const loadData = async () => {
     else if (currentRole.value === 'employee') {
       const res = await employeeService.getEmployeeWorks()
       works.value = res.data || []
+    } else {
+      const res = await adminService.getWorks()
+      works.value = res.data
     }
   } catch (error) {
     console.error('Error loading data:', error)

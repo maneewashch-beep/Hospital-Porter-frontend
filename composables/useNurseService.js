@@ -7,7 +7,7 @@ export const useNurseService = () => {
     const getProfile = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/profile', {
+            const res = await axios('http://192.168.9.27:5000/api/profile', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -21,7 +21,7 @@ export const useNurseService = () => {
     const createProfile = async (profileData) => {
         user.loadUser()
         try {
-            const res = await axios.post('http://localhost:5000/api/profile', profileData, {
+            const res = await axios.post('http://192.168.9.27:5000/api/profile', profileData, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -35,7 +35,7 @@ export const useNurseService = () => {
     const updateProfile = async (profileData) => {
         user.loadUser()
         try {
-            const res = await axios.put('http://localhost:5000/api/profile', profileData, {
+            const res = await axios.put('http://192.168.9.27:5000/api/profile', profileData, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -50,7 +50,7 @@ export const useNurseService = () => {
     const getNurseHistory = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/nurse/history', {
+            const res = await axios('http://192.168.9.27:5000/api/nurse/history', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -64,7 +64,7 @@ export const useNurseService = () => {
     const getNurseHistoryTotal = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/nurse/total_history', {
+            const res = await axios('http://192.168.9.27:5000/api/nurse/total_history', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -80,7 +80,7 @@ export const useNurseService = () => {
     const getWorks = async (date = '') => {
         user.loadUser()
         try {
-            const url = date ? `http://localhost:5000/api/works?date=${date}` : `http://localhost:5000/api/works`
+            const url = date ? `http://192.168.9.27:5000/api/works?date=${date}` : `http://192.168.9.27:5000/api/works`
             const res = await axios(url, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
@@ -95,7 +95,7 @@ export const useNurseService = () => {
     const createWorks = async (WorksData) => {
         user.loadUser()
         try {
-            const res = await axios.post('http://localhost:5000/api/works', WorksData, {
+            const res = await axios.post('http://192.168.9.27:5000/api/works', WorksData, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -109,7 +109,7 @@ export const useNurseService = () => {
     const updateWork = async (WorkID , WorksData) => {
         user.loadUser()
         try {
-            const res = await axios.put(`http://localhost:5000/api/works/${WorkID}` , WorksData, {
+            const res = await axios.put(`http://192.168.9.27:5000/api/works/${WorkID}` , WorksData, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -123,7 +123,7 @@ export const useNurseService = () => {
     const cancelWork = async (WorkID, data) => {
         user.loadUser()
         try {
-            const res = await axios.put(`http://localhost:5000/api/works/${WorkID}/cancel`, data, {
+            const res = await axios.put(`http://192.168.9.27:5000/api/works/${WorkID}/cancel`, data, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -138,7 +138,7 @@ export const useNurseService = () => {
     const getWorkStatus = async () => {
         user.loadUser()
         try {
-            const res = await axios('http://localhost:5000/api/status', {
+            const res = await axios('http://192.168.9.27:5000/api/status', {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }
@@ -152,7 +152,7 @@ export const useNurseService = () => {
     const getNotifications = async (status = '') => {
         user.loadUser()
         try {
-            const url = status ? `http://localhost:5000/api/notify?status=${status}` : 'http://localhost:5000/api/notify'
+            const url = status ? `http://192.168.9.27:5000/api/notify?status=${status}` : 'http://192.168.9.27:5000/api/notify'
             const res = await axios(url ,{
                 headers: {
                     Authorization: `Bearer ${user.token}`
@@ -168,7 +168,7 @@ export const useNurseService = () => {
     const updateNursePassword = async (newPassword) => {
         user.loadUser()
         try {
-            const res = await axios.put('http://localhost:5000/api/password/nurse', {newPass: newPassword}, {
+            const res = await axios.put('http://192.168.9.27:5000/api/password/nurse', {newPass: newPassword}, {
                 headers: {
                     Authorization: `Bearer ${user.token}`
                 }

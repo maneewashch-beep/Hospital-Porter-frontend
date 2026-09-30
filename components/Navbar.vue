@@ -50,7 +50,7 @@
       <nav class="sidebar-nav">
         <ClientOnly>
           <template v-for="(menu, index) in menuItems" :key="index">
-            <template v-if="!isLoggedIn || menu.roles.includes(currentRole) || currentRole === 'admin'">
+            <template v-if="!isLoggedIn || menu.roles.includes(currentRole)">
               
               <div 
                 v-if="!isLoggedIn" 
@@ -134,7 +134,7 @@ const menuItems = computed(() => {
     { 
       name: 'คิวงานที่ได้รับมอบหมาย', 
       path: '/AssignEmployee', 
-      roles: ['employee', 'admin'] 
+      roles: ['employee']
     },
     { 
       name: 'จัดการข้อมูลพนักงาน / จ่ายงาน', 
@@ -144,7 +144,7 @@ const menuItems = computed(() => {
     { 
       name: 'ประวัติการแจ้งงาน (แผนก)', 
       path: '/History', 
-      roles: ['nurse', 'supervisor', 'admin'] 
+      roles: ['nurse', 'supervisor'] 
     },
     { 
       name: 'ประวัติการรับงาน (พนักงาน)', 
@@ -153,7 +153,7 @@ const menuItems = computed(() => {
     },
     { 
       name: 'ประวัติการแจ้งงาน (ผู้จัดการ)', 
-      path: '/History', 
+      path: '/HistoryManager', 
       roles: ['manager', 'supervisor', 'admin'] 
     },
     { 

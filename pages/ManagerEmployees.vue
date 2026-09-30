@@ -160,8 +160,12 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useManagerService } from '~/composables/useManagerService'
+import { useAdminService } from '~/composables/useAdminService'
 
 const managerService = useManagerService()
+const adminService = useAdminService()
+
+const currentRole = computed(() => userStore.role ? userStore.role.toLowerCase() : '')
 
 const isLoading = ref(true)
 const allWorks = ref([])
